@@ -40,6 +40,13 @@ const ROOT_REST_ROTATION = new THREE.Quaternion(-0.706, 0.034, 0.034, 0.706).nor
 // Standing astronaut size relative to the rocket, and how far his hips
 // stand from the rocket's centre line (model units, before scaling).
 const STAND_SIZE = 0.6;
+
+// The model's idle animation swings the rider's head and arms fast enough
+// to look like shaking. Those bones keep only this share of their motion
+// around a calm pose (the animation's first frame); the body keeps the
+// rocket's bob so he stays seated on it.
+const CALM_BONES = ["head", "upperArmA", "forearmA", "handA", "upperArmB", "forearmB", "handB"];
+const CALM_MOTION = 0.25;
 const STAND_DISTANCE = 100;
 const ROCKET_RADIUS = 50;
 
@@ -113,11 +120,25 @@ export function Astronaut({ flight, layout }) {
   // Separate copy of the model with its own skeleton; only the rider shows.
   const rider = useMemo(() => cloneSkinned(scene), [scene]);
 
+  // The rider's animation is evaluated here rather than by an
+  // AnimationMixer. A mixer only writes a value when it changed since the
+  // last frame, but the bones are reset to their rest pose every frame
+  // (see below), so on frames where the clip holds still the rest pose
+  // showed for one frame and the astronaut jumped. This writes every
+  // animated value every frame, at the same time as the rocket's mixer.
   useEffect(() => {
-    const mixer = new THREE.AnimationMixer(rider);
-    if (animations[0]) mixer.clipAction(animations[0]).play();
-    rig.current = { mixer, bones: null, mesh: null };
-    return () => mixer.stopAllAction();
+    const clip = animations[0];
+    const tracks = clip
+      ? clip.tracks.map((track) => ({
+          binding: THREE.PropertyBinding.create(rider, track.name),
+          interpolant: track.createInterpolant(),
+        }))
+      : [];
+    const animate = (time) => {
+      const t = clip && clip.duration > 0 ? time % clip.duration : 0;
+      for (const { binding, interpolant } of tracks) binding.setValue(interpolant.evaluate(t), 0);
+    };
+    rig.current = { animate, bones: null, mesh: null };
   }, [rider, animations]);
 
   useFrame(({ clock, camera }) => {
@@ -127,15 +148,17 @@ export function Astronaut({ flight, layout }) {
     if (!r.bones) {
       r.bones = {};
       for (const [key, name] of Object.entries(B)) r.bones[key] = rider.getObjectByName(name);
-      // Remember each bone's own pose. The animation doesn't drive every
-      // bone (the legs keep their rest pose) and posing may store a
-      // mirrored bone differently, so these are restored every frame.
+      // Remember each bone's own pose. Posing below overwrites bones the
+      // animation doesn't fully drive (and may store a mirrored bone
+      // differently), so these are restored every frame before animating.
       r.rest = Object.values(r.bones).map((b) => ({
         bone: b,
         position: b.position.clone(),
         quaternion: b.quaternion.clone(),
         scale: b.scale.clone(),
       }));
+      r.animate(0);
+      r.calm = CALM_BONES.map((key) => ({ bone: r.bones[key], quaternion: r.bones[key].quaternion.clone() }));
       rider.traverse((obj) => {
         if (!obj.isMesh) return;
         obj.frustumCulled = false;
@@ -148,7 +171,8 @@ export function Astronaut({ flight, layout }) {
       bone.quaternion.copy(quaternion);
       bone.scale.copy(scale);
     }
-    r.mixer.setTime(animationTime(clock));
+    r.animate(animationTime(clock));
+    for (const { bone, quaternion } of r.calm) bone.quaternion.slerp(quaternion, 1 - CALM_MOTION);
 
     const w = s.riderStand;
     const g = root.current;
