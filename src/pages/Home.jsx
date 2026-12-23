@@ -1,14 +1,11 @@
 import { Canvas } from "@react-three/fiber";
 import HomeText from "../components/HomeText";
 import ParallaxBackground from "../components/ParallaxBackground";
-import { Rocket } from "../components/Rocket";
-import { Float } from "@react-three/drei";
+import LandingScene from "../components/landing/LandingScene";
 import { useMediaQuery } from "react-responsive";
-import { easing } from "maath";
-import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SiReact, SiVite, SiTailwindcss, SiNodedotjs, SiFramer, SiThreedotjs } from "react-icons/si";
 import { FaGithub, FaInstagram, FaLinkedin, FaRegCopy } from "react-icons/fa";
-import Loader from "../components/Loader";
 import profileImage from "../assets/Profile.webp";
 import SocialIcon from "../components/SocialIcon";
 import {
@@ -19,10 +16,6 @@ import {
   useTransform,
 } from "motion/react";
 
-const EarthModel = lazy(() =>
-  import("../components/Earth").then((module) => ({ default: module.Model }))
-);
-
 const Home = () => {
   const isMobile = useMediaQuery({ maxWidth: 853 });
 
@@ -31,7 +24,6 @@ const Home = () => {
   const copyTimeoutRef = useRef(null);
   const [stepIndex, setStepIndex] = useState(0);
   const [progressPct, setProgressPct] = useState(0);
-  const [rawProgress, setRawProgress] = useState(0);
   const [isCopied, setIsCopied] = useState(false);
   const targetProgress = useMotionValue(0);
   const smoothProgress = useSpring(targetProgress, {
@@ -58,18 +50,22 @@ const Home = () => {
     }, 1400);
   };
   const stepDescriptions = [
-     <div className="flex flex-col items-center sm:flex-row">
-                  {!isMobile && <img className="w-32 rounded-full" src={profileImage} alt="Dash Bumchin" />}
-                  <div className="mt-2 flex flex-col sm:ml-6 sm:mt-0">
-                    <h4 className="text-lg">Dashzevge Bumchin</h4>
-                  <p className="mt-2 block text-sm font-thin">
-                    <strong>Full-stack developer</strong> for <strong>8+ years</strong>,
-                    developing reliable <strong>web and enterprise applications</strong> from idea to production.
-                  </p>
-                  </div>
-      </div>,
-      <div className="inline-flex items-center justify-center gap-3 px-4 py-2">
-                  <div className="flex items-center justify-center gap-8 text-3xl">
+    <div className="flex items-center gap-4">
+      <img
+        className="hidden w-20 shrink-0 rounded-full sm:block lg:w-28"
+        src={profileImage}
+        alt="Dash Bumchin"
+      />
+      <div className="flex flex-col">
+        <h4 className="text-base sm:text-lg">Dashzevge Bumchin</h4>
+        <p className="mt-1 text-xs font-thin sm:mt-2 sm:text-sm">
+          <strong>Full-stack developer</strong> for <strong>8+ years</strong>,
+          developing reliable <strong>web and enterprise applications</strong> from idea to production.
+        </p>
+      </div>
+    </div>,
+      <div className="py-2">
+                  <div className="flex flex-wrap items-center justify-center gap-5 text-2xl sm:gap-8 sm:text-3xl">
                   <SiReact className="text-cyan-300" title="React" aria-label="React" />
                   <SiVite className="text-purple-300" title="Vite" aria-label="Vite" />
                   <SiTailwindcss className="text-sky-300" title="Tailwind CSS" aria-label="Tailwind CSS" />
@@ -78,8 +74,8 @@ const Home = () => {
                   <SiThreedotjs className="text-red-400" title="Three.js" aria-label="Three.js" />
                 </div>
       </div>,
-      <div className="inline-flex items-center justify-center gap-3 px-4 py-2">
-                  <div className="flex items-center justify-center gap-20 pl-10 text-3xl">
+      <div className="py-2">
+                  <div className="flex items-center justify-center gap-12 text-2xl sm:gap-16 sm:text-3xl">
                     <SocialIcon
                       href="https://github.com/Dashzevge"
                       Icon={FaGithub}
@@ -100,7 +96,7 @@ const Home = () => {
                     />
                   </div>
         </div>,
-    <div className="mt-2 flex flex-col gap-1 text-sm text-neutral-200">
+    <div className="flex flex-col gap-1 text-sm text-neutral-200">
       <div className="flex items-center justify-between gap-2">
         <span className="inline-flex flex-wrap items-center gap-2">
           <span className="text-white/70">Email:</span>{" "}
@@ -143,7 +139,6 @@ const Home = () => {
   ];
 
   useMotionValueEvent(smoothProgress, "change", (latest) => {
-    setRawProgress(latest);
     const nextIndex = Math.min(
       steps.length - 1,
       Math.floor(latest * steps.length)
@@ -151,18 +146,6 @@ const Home = () => {
     setStepIndex(nextIndex);
     setProgressPct(Math.round(latest * 100));
   });
-
-  // Warm up the Earth model in the background once the page is idle,
-  // so it is ready by the time the user scrolls to 35%.
-  useEffect(() => {
-    const load = () => import("../components/Earth");
-    if ("requestIdleCallback" in window) {
-      const id = requestIdleCallback(load, { timeout: 3000 });
-      return () => cancelIdleCallback(id);
-    }
-    const id = setTimeout(load, 1500);
-    return () => clearTimeout(id);
-  }, []);
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
@@ -202,13 +185,6 @@ const Home = () => {
     };
   }, [targetProgress]);
 
-  const rocketScale = isMobile ? 0.002 : 0.005;
-  const earthScale = 0.04 + (0.40 - 0.04) * Math.min(1, Math.max(0, rawProgress));
-
-  // Define point A and point B (tune these!)
-  const from = isMobile ? [0, -1.0, 0] : [-2.5, -1.5, 0.5]; // starting point
-  const to = isMobile ? [0.8, 1.6, -2.2] : [4.2, 2.8, -3.0]; // ending point (top-right)
-
   return (
     <section
       id="home"
@@ -217,11 +193,9 @@ const Home = () => {
     >
       <HomeText />
       <ParallaxBackground scrollProgress={smoothProgress} />
-      <div
-        className="absolute bottom-10 left-6 z-20 flex w-72 flex-col gap-3 md:bottom-14 md:left-10 md:w-75"
-        style={isMobile ? { transform: "scale(0.6)", transformOrigin: "left bottom" } : undefined}
-      >
-        <div className="relative w-full overflow-hidden rounded-full bg-white/10 px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur">
+      <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col gap-3 p-4 sm:p-6 md:flex-row md:items-end md:justify-between md:gap-6 md:p-10">
+      <div className="flex w-full flex-col gap-3 md:w-72 md:shrink-0">
+        <div className="relative w-full overflow-hidden rounded-full bg-white/10 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur sm:px-6 sm:py-3">
           <motion.div
             className="pointer-events-none absolute inset-0 rounded-full bg-white/20"
             style={{ width: progressWidth }}
@@ -240,11 +214,9 @@ const Home = () => {
                   {progressPct >= 100 ? "🏁" : "🚀"}
                 </span>
               </span>
-              {!isMobile && (
-                <span className="whitespace-nowrap">
-                  {progressPct >= 100 ? "Arrived Destination" : "Scroll to launch"}
-                </span>
-              )}
+              <span className="whitespace-nowrap">
+                {progressPct >= 100 ? "Arrived Destination" : "Scroll to launch"}
+              </span>
             </span>
             <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold tracking-[0.2em] text-white">
               {progressPct}%
@@ -258,50 +230,27 @@ const Home = () => {
           />
         </div>
       </div>
-      <div className="absolute bottom-10 right-6 z-20 w-64 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-neutral-200 backdrop-blur md:bottom-14 md:right-10 md:w-100">
-        {!isMobile && (
+      <div className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-neutral-200 backdrop-blur md:max-w-md">
+        <div className="flex items-baseline justify-between gap-3 sm:block">
           <div className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/60">
             Step {stepIndex + 1} / {steps.length}
           </div>
-        )}
-        {!isMobile && (
-          <div className="mt-1 text-lg font-semibold text-white">
+          <div className="text-base font-semibold text-white sm:mt-1 sm:text-lg">
             {steps[stepIndex]}
           </div>
-        )}
-        {stepDescriptions[stepIndex]}
-      </div>
-      {!isMobile && rawProgress >= 0.35 && (
-        <div className="pointer-events-none absolute right-16 top-20 z-30 h-[19.375rem] w-[19.375rem] drop-shadow-[0_10px_30px_rgba(255,255,255,0.60)] md:right-56 md:top-26 md:h-[19.375rem] md:w-[19.375rem]">
-          <Canvas camera={{ position: [0, 0, 8], fov: 35 }}>
-            <Suspense fallback={null}>
-              <ambientLight intensity={0.9} />
-              <directionalLight position={[3, 2, 4]} intensity={1.1} />
-              <Float speed={2.5} rotationIntensity={1.35} floatIntensity={0.2}>
-                <EarthModel scale={earthScale} />
-              </Float>
-            </Suspense>
-          </Canvas>
         </div>
-      )}
+        <div className="mt-2">{stepDescriptions[stepIndex]}</div>
+      </div>
+      </div>
       <figure
         className="absolute inset-0"
         style={{ width: "100vw", height: "100vh" }}
       >
         <Canvas>
-           <Suspense fallback={<Loader />}>
-            <ambientLight intensity={0.6} />
-            <directionalLight position={[3, 4, 2]} intensity={1.2} />
-            <Rocket
-              scale={rocketScale} // scale the rocket appropriately
-              scrollProgress={smoothProgress} // pass scroll progress
-              from={from} // starting position
-              to={to} // ending position
-              rotFrom={-0.2} // face right on load
-              rotTo={Math.PI / 2} // keep facing right
-            />
-            {/* <OrbitControls enableZoom={false} /> */}
-          </Suspense>
+          <LandingScene
+            progress={smoothProgress}
+            flightScale={isMobile ? 0.002 : 0.005}
+          />
         </Canvas>
       </figure>
     </section>

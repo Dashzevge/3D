@@ -55,6 +55,14 @@ body {
   overflow-x: hidden;
 }
 
+/* Horizontal scroll areas without a visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .c-space {
   @apply sm:px-10 px-5 lg:px-15;
 }

@@ -35,8 +35,8 @@ const Skills = () => {
         Below are the key technologies I’ve applied in designing, building, and operating scalable, production-grade applications throughout my career.
       </p>
 
-      <div className="mt-10 mb-6 flex flex-col md:flex-row md:items-center gap-4">
-        <div className="w-full md:w-1/2">
+      <div className="mt-10 mb-6 flex flex-col md:flex-row md:items-start gap-4">
+        <div className="w-full md:w-2/5 md:shrink-0">
           <label className="sr-only" htmlFor="skills-search">
             Search skills
           </label>
@@ -48,8 +48,8 @@ const Skills = () => {
             className="w-full rounded-lg border border-neutral-700 bg-neutral-950/80 p-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
           />
         </div>
-        <div className="relative w-full md:w-auto overflow-x-auto">
-          <div className="inline-flex gap-2 whitespace-nowrap pr-2">
+        <div className="no-scrollbar -mx-4 w-auto overflow-x-auto px-4 md:mx-0 md:flex-1 md:overflow-visible md:px-0">
+          <div className="flex gap-2 whitespace-nowrap md:flex-wrap">
             {GROUP_NAMES.map((g) => (
               <button
                 key={g}

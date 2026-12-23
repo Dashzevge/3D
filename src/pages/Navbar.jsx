@@ -95,7 +95,7 @@ const Navbar = () => {
           </>
         )}
 
-        <div className="py-10 px-60 relative z-10">
+        <div className="relative z-10 px-5 py-6 sm:px-10 md:py-8 lg:px-16 xl:px-40 2xl:px-60">
           <div className="flex flex-1 items-center justify-between">
             <div className="flex items-center gap-3">
               <Link
@@ -130,7 +130,7 @@ const Navbar = () => {
             </div>
 
             {/* Links */}
-            <div className="hidden md:flex items-center space-x-6">
+            <div className="hidden md:flex items-center gap-4 lg:gap-6">
               {links.map((link) => {
                 const active = isActive(link.to);
                 return (
@@ -138,7 +138,7 @@ const Navbar = () => {
                     key={link.to}
                     to={link.to}
                     className={[
-                      "text-lg font-semibold transition-colors",
+                      "text-base lg:text-lg font-semibold transition-colors",
                       "hover:text-cyan-300 focus-visible:outline-none",
                       "focus-visible:ring-2 focus-visible:ring-cyan-300/70 rounded-sm px-1",
                       active ? "text-cyan-300" : "text-neutral-200",
