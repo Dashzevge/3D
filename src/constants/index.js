@@ -15,6 +15,7 @@ import project4_3 from "../assets/projects/project-4.3.webp";
 import mofLogo from "../assets/companies/mof_logo.webp";
 import ibiLogo from "../assets/companies/ibi_logo.webp";
 import mongolsatLogo from "../assets/companies/mongolsat_logo.webp";
+import unityLogo from "../assets/companies/unity_logo.webp";
 
 import {
   RiReactjsLine,
@@ -542,6 +543,24 @@ export const ACHIEVEMENTS = [
       "Built cloud-native React web apps and Spring Boot microservices powering customer-facing and internal platforms.",
       "Implemented 50+ secure REST microservices with Spring Security, JWT, Redis, and CI/CD pipelines.",
       "Integrated payment APIs and improved transaction performance; led code reviews and mentored engineers.",
+    ],
+  },
+  {
+    period: "Jun 2026 - Present",
+    duration: "7 mos",
+    title: "Senior Software Engineer",
+    company: "Unity Global Care Inc.",
+    logo: unityLogo,
+    employmentType: "Contract",
+    location: "New York, United States",
+    workMode: "Remote",
+    responsibility: [
+      "Leading the move from a Node.js/Express monolith to a service-based architecture (strangler-fig), starting with a 24/7 AI voice agent on its own MongoDB behind an AWS load balancer.",
+      "Designed a reliable service-to-service relay with a transactional outbox, exponential-backoff retries and idempotent delivery, so no call event is lost.",
+      "Set up AWS (EC2, ALB, security groups, SSM) and MongoDB Atlas; wrote the runbook and rollback plan, and planned Docker, ECS Fargate and GitHub Actions CI/CD.",
+      "Built AI voice agents with ElevenLabs and Twilio for inbound/outbound calls and hiring interviews, behind HMAC-signed webhooks and a swappable provider adapter.",
+      "Built the Stripe billing integration (checkout, subscriptions, signed webhooks) and integrated home-care platforms (WellSky, PacSana, CareLink360, AbleCare/GripAble, MedWand).",
+      "Found and fixed a silent scheduler failure that had stopped every background job in production; built the company website with Next.js and Tailwind on AWS Amplify.",
     ],
   },
 ];
