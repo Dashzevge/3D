@@ -2,9 +2,9 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { FiDownload, FiMenu, FiX } from "react-icons/fi";
-import skillsBackground from "../assets/projects/skills_background.jpg";
-import achievementsBackground from "../assets/projects/achievements_background.jpg";
-import projectsBackground from "../assets/projects/projects_background.jpg";
+import skillsBackground from "../assets/projects/skills_background.webp";
+import achievementsBackground from "../assets/projects/achievements_background.webp";
+import projectsBackground from "../assets/projects/projects_background.webp";
 
 const Frameworks = lazy(() =>
   import("../components/Frameworks").then((module) => ({ default: module.Frameworks }))

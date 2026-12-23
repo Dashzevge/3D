@@ -1,20 +1,20 @@
-import project1 from "../assets/projects/project-1.png";
-import project1_1 from "../assets/projects/project-1.1.png";
-import project1_2 from "../assets/projects/project-1.2.png";
-import project1_3 from "../assets/projects/project-1.3.png";
-import project1_4 from "../assets/projects/project-1.4.png";
-import project2 from "../assets/projects/project-2.png";
-import project2_1 from "../assets/projects/project-2.1.png";
-import project2_2 from "../assets/projects/project-2.2.png";
-import project2_3 from "../assets/projects/project-2.3.png";
-import project3 from "../assets/projects/project-3.jpg";
-import project4 from "../assets/projects/project-4.png";
-import project4_1 from "../assets/projects/project-4.1.png";
-import project4_2 from "../assets/projects/project-4.2.png";
-import project4_3 from "../assets/projects/project-4.3.png";
-import mofLogo from "../assets/companies/mof_logo.png";
-import ibiLogo from "../assets/companies/ibi_logo.png";
-import mongolsatLogo from "../assets/companies/mongolsat_logo.png";
+import project1 from "../assets/projects/project-1.webp";
+import project1_1 from "../assets/projects/project-1.1.webp";
+import project1_2 from "../assets/projects/project-1.2.webp";
+import project1_3 from "../assets/projects/project-1.3.webp";
+import project1_4 from "../assets/projects/project-1.4.webp";
+import project2 from "../assets/projects/project-2.webp";
+import project2_1 from "../assets/projects/project-2.1.webp";
+import project2_2 from "../assets/projects/project-2.2.webp";
+import project2_3 from "../assets/projects/project-2.3.webp";
+import project3 from "../assets/projects/project-3.webp";
+import project4 from "../assets/projects/project-4.webp";
+import project4_1 from "../assets/projects/project-4.1.webp";
+import project4_2 from "../assets/projects/project-4.2.webp";
+import project4_3 from "../assets/projects/project-4.3.webp";
+import mofLogo from "../assets/companies/mof_logo.webp";
+import ibiLogo from "../assets/companies/ibi_logo.webp";
+import mongolsatLogo from "../assets/companies/mongolsat_logo.webp";
 
 import {
   RiReactjsLine,

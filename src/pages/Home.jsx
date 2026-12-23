@@ -9,7 +9,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { SiReact, SiVite, SiTailwindcss, SiNodedotjs, SiFramer, SiThreedotjs } from "react-icons/si";
 import { FaGithub, FaInstagram, FaLinkedin, FaRegCopy } from "react-icons/fa";
 import Loader from "../components/Loader";
-import profileImage from "../assets/Profile.png";
+import profileImage from "../assets/Profile.webp";
 import SocialIcon from "../components/SocialIcon";
 import {
   motion,
@@ -151,6 +151,18 @@ const Home = () => {
     setStepIndex(nextIndex);
     setProgressPct(Math.round(latest * 100));
   });
+
+  // Warm up the Earth model in the background once the page is idle,
+  // so it is ready by the time the user scrolls to 35%.
+  useEffect(() => {
+    const load = () => import("../components/Earth");
+    if ("requestIdleCallback" in window) {
+      const id = requestIdleCallback(load, { timeout: 3000 });
+      return () => cancelIdleCallback(id);
+    }
+    const id = setTimeout(load, 1500);
+    return () => clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
