@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Rocket } from "../Rocket";
 import { Astronaut } from "../Astronaut";
@@ -6,6 +6,13 @@ import { Earth } from "../Earth";
 import Loader from "../Loader";
 import { GroundGlow, Smoke } from "./LandingEffects";
 import { computeLayout, createFlightState, getFlightState } from "./flight";
+
+// Rendered after the rocket inside its Suspense boundary, so its effect
+// runs only once the rocket model has loaded.
+function OnReady({ onReady }) {
+  useEffect(() => onReady(), [onReady]);
+  return null;
+}
 
 // Rocket flight from the hero to a landing on the planet, driven by the
 // scroll progress MotionValue (0..1).
@@ -22,6 +29,10 @@ export default function LandingScene({ progress, flightScale }) {
   // Load the planet after the first paint so it doesn't compete with the
   // rocket, or right away once the user starts scrolling.
   const [showEarth, setShowEarth] = useState(false);
+  // Wait for the rocket first: loading both at once competes for bandwidth
+  // and clashes with the rocket's loading indicator.
+  const [rocketReady, setRocketReady] = useState(false);
+  const markRocketReady = useCallback(() => setRocketReady(true), []);
   useEffect(() => {
     if (showEarth) return;
     if ("requestIdleCallback" in window) {
@@ -47,8 +58,9 @@ export default function LandingScene({ progress, flightScale }) {
       <Suspense fallback={<Loader />}>
         <Rocket flight={flight} radius={layout.radius} />
         <Astronaut flight={flight} layout={layout} />
+        <OnReady onReady={markRocketReady} />
       </Suspense>
-      {showEarth && (
+      {rocketReady && showEarth && (
         <Suspense fallback={null}>
           <Earth flight={flight} layout={layout} />
         </Suspense>

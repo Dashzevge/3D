@@ -127,9 +127,15 @@ export function Astronaut({ flight, layout }) {
     if (!r.bones) {
       r.bones = {};
       for (const [key, name] of Object.entries(B)) r.bones[key] = rider.getObjectByName(name);
-      // Remember each bone's own scale: the animation doesn't set it, and
-      // posing may store a mirror differently.
-      r.scales = Object.values(r.bones).map((b) => b.scale.clone());
+      // Remember each bone's own pose. The animation doesn't drive every
+      // bone (the legs keep their rest pose) and posing may store a
+      // mirrored bone differently, so these are restored every frame.
+      r.rest = Object.values(r.bones).map((b) => ({
+        bone: b,
+        position: b.position.clone(),
+        quaternion: b.quaternion.clone(),
+        scale: b.scale.clone(),
+      }));
       rider.traverse((obj) => {
         if (!obj.isMesh) return;
         obj.frustumCulled = false;
@@ -137,7 +143,11 @@ export function Astronaut({ flight, layout }) {
         if (obj.visible) r.mesh = obj;
       });
     }
-    Object.values(r.bones).forEach((b, i) => b.scale.copy(r.scales[i]));
+    for (const { bone, position, quaternion, scale } of r.rest) {
+      bone.position.copy(position);
+      bone.quaternion.copy(quaternion);
+      bone.scale.copy(scale);
+    }
     r.mixer.setTime(animationTime(clock));
 
     const w = s.riderStand;
