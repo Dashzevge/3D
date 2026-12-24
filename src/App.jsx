@@ -8,7 +8,6 @@ const Skills = lazy(() => import("./pages/Skills"));
 const Achievements = lazy(() => import("./pages/Achievements"));
 
 const App = () => {
-
   return (
     <div className="overflow-x-hidden text-neutral-300 antialiased selection:bg-cyan-300 selection:text-cyan-900">
       <div className="fixed top-0 -z-10 h-full w-full">
@@ -18,9 +17,7 @@ const App = () => {
         ></div>
       </div>
       <div className="w-full">
-        <nav>
-          <Navbar />
-        </nav>
+        <Navbar />
         <Suspense fallback={<div className="px-6 py-10 text-sm text-neutral-400">Loading...</div>}>
           <Routes>
             <Route

@@ -23,7 +23,17 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // Core ESLint doesn't see variables used only in JSX, such as
+      // <motion.div> or a component passed in as <Icon />.
+      'no-unused-vars': [
+        'error',
+        { varsIgnorePattern: '^([A-Z_]|motion$)', argsIgnorePattern: '^[A-Z]' },
+      ],
     },
+  },
+  {
+    // Build config runs in Node, not the browser.
+    files: ['*.config.js'],
+    languageOptions: { globals: globals.node },
   },
 ])

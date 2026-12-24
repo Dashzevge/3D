@@ -1,11 +1,7 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { SKILLS } from "../constants";
+import { SKILL_BY_NAME } from "../constants";
 import ProjectDetails from "./ProjectDetails";
-
-const skillIconMap = new Map(
-  SKILLS.map((skill) => [skill.label.toLowerCase(), skill])
-);
 
 const Project = ({
   title,
@@ -17,7 +13,7 @@ const Project = ({
   skills,
   setPreview,
 }) => {
-  const [isHidden, setIsHidden] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   return (
     <>
       <div
@@ -30,7 +26,7 @@ const Project = ({
           <p className="mt-2 text-neutral-400">{description}</p>
           <div className="flex flex-wrap items-center gap-3 mt-2 text-sand">
             {skills.map((skillName) => {
-              const skill = skillIconMap.get(skillName.toLowerCase());
+              const skill = SKILL_BY_NAME.get(skillName.toLowerCase());
               if (!skill) {
                 return (
                   <span
@@ -56,15 +52,15 @@ const Project = ({
           </div>
         </div>
         <button
-          onClick={() => setIsHidden(true)}
+          onClick={() => setIsOpen(true)}
           className="flex items-center gap-1 cursor-pointer hover-animation"
         >
           Read More
-          <img src="assets/arrow-right.svg" className="w-5" />
+          <img src="/assets/arrow-right.svg" className="w-5" alt="" />
         </button>
       </div>
       <div className="bg-gradient-to-r from-transparent via-neutral-700 to-transparent h-[1px] w-full" />
-      {isHidden && (
+      {isOpen && (
         <ProjectDetails
           title={title}
           subDescription={subDescription}
@@ -72,7 +68,7 @@ const Project = ({
           relatedImages={relatedImages}
           skills={skills}
           href={href}
-          closeModal={() => setIsHidden(false)}
+          closeModal={() => setIsOpen(false)}
         />
       )}
     </>

@@ -11,7 +11,7 @@ const AchievementItem = ({ achievement, isLeft }) => {
       ref={itemRef}
       className="relative pl-12 md:grid md:grid-cols-[1fr_auto_1fr] md:items-start md:gap-8 md:pl-0"
     >
-      <div className="absolute left-0  md:static md:col-start-2 md:flex md:justify-center">
+      <div className="absolute left-0 md:static md:col-start-2 md:flex md:justify-center">
         <span
           className={[
             "absolute left-1 h-6 w-6 rounded-full border shadow-[0_0_12px_rgba(34,211,238,0.35)] transition-colors duration-300 md:left-1/2 md:-translate-x-1/2",
@@ -47,19 +47,11 @@ const AchievementItem = ({ achievement, isLeft }) => {
             <span className="py-1">{achievement.period}</span>
           </div>
 
-          {achievement.responsibility ? (
-            Array.isArray(achievement.responsibility) ? (
-              <div className="mt-2 list-inside list-disc space-y-1 text-sm text-neutral-300 text-justify">
-                {achievement.responsibility.map((item, itemIndex) => (
-                  <p key={`${achievement.title}-responsibility-${itemIndex}`}>{item}</p>
-                ))}
-              </div>
-            ) : (
-              <p className="mt-2 text-sm text-neutral-500 text-justify">
-                {achievement.responsibility}
-              </p>
-            )
-          ) : null}
+          <div className="mt-2 space-y-1 text-sm text-neutral-300 text-justify">
+            {achievement.responsibility.map((item) => (
+              <p key={item}>{item}</p>
+            ))}
+          </div>
         </div>
       </div>
     </div>
@@ -78,7 +70,7 @@ const Achievements = () => {
       <div className="mx-auto max-w-5xl px-6">
         <div className="my-16 text-center">
           <p className="mt-3 text-sm text-neutral-400">
-            A career progression from junior developer to senior full-stack engineer, marked by growing technical ownership, system design responsibility, and team leadership.
+            A career progression from junior developer to senior software engineer, growing from government and FinTech systems to AI-powered HealthTech products.
           </p>
         </div>
         <div ref={timelineRef} className="relative">
@@ -88,16 +80,14 @@ const Achievements = () => {
             style={{ scaleY: scrollYProgress, originY: 0 }}
           />
           <div className="space-y-10">
-            {ACHIEVEMENTS.slice().reverse().map((achievement, index) => {
-              const isLeft = index % 2 === 0;
-              return (
-                <AchievementItem
-                  key={index}
-                  achievement={achievement}
-                  isLeft={isLeft}
-                />
-              );
-            })}
+            {/* Newest first, alternating sides of the timeline. */}
+            {ACHIEVEMENTS.slice().reverse().map((achievement, index) => (
+              <AchievementItem
+                key={achievement.company}
+                achievement={achievement}
+                isLeft={index % 2 === 0}
+              />
+            ))}
           </div>
         </div>
       </div>

@@ -1,25 +1,27 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion } from "motion/react";
 import Skill from "../components/Skill";
 import { GROUP_NAMES, SKILLS } from "../constants";
 
 const Skills = () => {
-  const [search, setSearch] = useState("");
-  const [group, setGroup] = useState("All");
   const [searchParams] = useSearchParams();
+  const searchQuery = searchParams.get("search") ?? "";
+  const [search, setSearch] = useState(searchQuery);
+  const [group, setGroup] = useState("All");
 
-  useEffect(() => {
-    const searchQuery = searchParams.get("search");
+  // A ?search= link (from a project's skill tag) fills the search box.
+  const [lastQuery, setLastQuery] = useState(searchQuery);
+  if (searchQuery !== lastQuery) {
+    setLastQuery(searchQuery);
     if (searchQuery) {
       setSearch(searchQuery);
       setGroup("All");
     }
-  }, [searchParams]);
+  }
 
   const filteredSkills = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
-    console.log("Filtering skills with search:", normalizedSearch, "and group:", group);
     return SKILLS.filter((skill) => {
       const matchesSearch = skill.label.toLowerCase().includes(normalizedSearch);
       const matchesGroup = group === "All" || skill.group === group;
@@ -35,12 +37,13 @@ const Skills = () => {
         Below are the key technologies I’ve applied in designing, building, and operating scalable, production-grade applications throughout my career.
       </p>
 
-      <div className="mt-10 mb-6 flex flex-col md:flex-row md:items-start gap-4">
-        <div className="w-full md:w-2/5 md:shrink-0">
+      <div className="mt-10 mb-6 flex flex-col gap-4">
+        <div className="w-full">
           <label className="sr-only" htmlFor="skills-search">
             Search skills
           </label>
           <input
+            id="skills-search"
             type="text"
             placeholder="Search by name..."
             value={search}
@@ -48,7 +51,7 @@ const Skills = () => {
             className="w-full rounded-lg border border-neutral-700 bg-neutral-950/80 p-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
           />
         </div>
-        <div className="no-scrollbar -mx-4 w-auto overflow-x-auto px-4 md:mx-0 md:flex-1 md:overflow-visible md:px-0">
+        <div className="no-scrollbar -mx-4 w-auto overflow-x-auto px-4 md:mx-0 md:overflow-visible md:px-0">
           <div className="flex gap-2 whitespace-nowrap md:flex-wrap">
             {GROUP_NAMES.map((g) => (
               <button

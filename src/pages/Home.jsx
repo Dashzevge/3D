@@ -19,7 +19,6 @@ import {
 const Home = () => {
   const isMobile = useMediaQuery({ maxWidth: 853 });
 
-  const sectionRef = useRef(null);
   const touchStartY = useRef(0);
   const copyTimeoutRef = useRef(null);
   const [stepIndex, setStepIndex] = useState(0);
@@ -59,8 +58,8 @@ const Home = () => {
       <div className="flex flex-col">
         <h4 className="text-base sm:text-lg">Dashzevge Bumchin</h4>
         <p className="mt-1 text-xs font-thin sm:mt-2 sm:text-sm">
-          <strong>Full-stack developer</strong> for <strong>8+ years</strong>,
-          developing reliable <strong>web and enterprise applications</strong> from idea to production.
+          <strong>Senior engineer</strong> with <strong>10+ years</strong> building secure backends
+          and <strong>AI-powered products</strong> in HealthTech, FinTech and government.
         </p>
       </div>
     </div>,
@@ -102,8 +101,6 @@ const Home = () => {
           <span className="text-white/70">Email:</span>{" "}
           <a
             href="mailto:dash.bumchin@gmail.com"
-            target="_self"
-            rel="noreferrer"
             className="text-white hover:text-white/80 underline-offset-2 hover:underline"
           >
             dash.bumchin@gmail.com
@@ -188,7 +185,6 @@ const Home = () => {
   return (
     <section
       id="home"
-      ref={sectionRef}
       className="fixed inset-0 flex items-start justify-center min-h-screen overflow-hidden md:items-start md:justify-start c-space select-none"
     >
       <HomeText />

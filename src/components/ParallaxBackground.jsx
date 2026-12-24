@@ -1,13 +1,11 @@
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useSpring, useTransform } from "motion/react";
 
+// Layered landscape that shifts with the home page's scroll progress.
 const ParallaxBackground = ({ scrollProgress }) => {
-  const { scrollYProgress } = useScroll();
-  const progress = scrollProgress ?? scrollYProgress;
-  const x = useSpring(progress, { damping: 50 });
+  const x = useSpring(scrollProgress, { damping: 50 });
   const mountain3Y = useTransform(x, [0, 1], ["0%", "70%"]);
   const planetsX = useTransform(x, [0, 1], ["0%", "-20%"]);
   const mountain2Y = useTransform(x, [0, 1], ["0%", "30%"]);
-  const mountain1Y = useTransform(x, [0, 1], ["0%", "0%"]);
 
   return (
     <section className="absolute inset-0 bg-black/40">
@@ -51,14 +49,13 @@ const ParallaxBackground = ({ scrollProgress }) => {
             y: mountain2Y,
           }}
         />
-        {/* Mountaine Layer 1 */}
-        <motion.div
+        {/* Mountain Layer 1 (front, doesn't move) */}
+        <div
           className="absolute inset-0 -z-10"
           style={{
             backgroundImage: "url(/assets/mountain-1.webp)",
             backgroundPosition: "bottom",
             backgroundSize: "cover",
-            y: mountain1Y,
           }}
         />
       </div>

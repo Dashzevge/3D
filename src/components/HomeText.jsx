@@ -2,7 +2,7 @@ import { FlipWords } from "./FlipWords";
 import { motion } from "motion/react";
 
 const HomeText = () => {
-  const words = ["Secure", "Modern", "Scalable"];
+  const words = ["Secure", "Scalable", "Reliable"];
   const variants = {
     hidden: { opacity: 0, x: -50 },
     visible: { opacity: 1, x: 0 },
@@ -28,7 +28,7 @@ const HomeText = () => {
             animate="visible"
             transition={{ delay: 1.2 }}
           >
-            Software Developer <br /> Dedicated to Crafting
+            Senior Software Engineer <br /> Dedicated to Crafting
           </motion.p>
           <motion.div
             variants={variants}
@@ -48,7 +48,7 @@ const HomeText = () => {
             animate="visible"
             transition={{ delay: 1.8 }}
           >
-            Web Solutions
+            Full Stack & AI Products
           </motion.p>
         </div>
       </div>
@@ -85,13 +85,13 @@ const HomeText = () => {
             />
           </motion.div>
           <motion.p
-            className="text-4xl font-black text-neutral-300"
+            className="text-3xl font-black whitespace-nowrap sm:text-4xl text-neutral-300"
             variants={variants}
             initial="hidden"
             animate="visible"
             transition={{ delay: 1.8 }}
           >
-            Web Applications
+            Full Stack & AI Apps
           </motion.p>
         </div>
       </div>

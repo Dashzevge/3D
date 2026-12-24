@@ -1,7 +1,7 @@
 import * as THREE from "three";
 
 // Scroll progress (0..1) at which each part of the trip happens.
-export const PHASE = {
+const PHASE = {
   earthAppearStart: 0.3, // Earth starts growing in the distance
   earthAppearEnd: 0.6, // Earth at full size
   flightEnd: 0.62, // rocket reaches the point above the landing pad
@@ -13,9 +13,9 @@ export const PHASE = {
   touchdown: 0.95, // rocket is on the pad
 };
 
-export const UP = new THREE.Vector3(0, 1, 0);
+const UP = new THREE.Vector3(0, 1, 0);
 
-export const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
 export const smoothstep = (a, b, v) => {
   const t = clamp01((v - a) / (b - a));
   return t * t * (3 - 2 * t);
@@ -26,7 +26,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 // Landing pad height as a fraction of the planet radius.
 export const PAD_HEIGHT = 1.008;
 // Length of the rocket body along its nose axis, in model units.
-export const ROCKET_BODY_LENGTH = 228;
+const ROCKET_BODY_LENGTH = 228;
 
 // Where the Earth, the pad and the rocket's start sit, derived from the
 // camera so the scene fits any screen shape (wide desktop or tall phone).

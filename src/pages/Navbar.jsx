@@ -1,5 +1,5 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { Link, useLocation } from "react-router-dom";
 import { FiDownload, FiMenu, FiX } from "react-icons/fi";
 import skillsBackground from "../assets/projects/skills_background.webp";
@@ -12,22 +12,26 @@ const Frameworks = lazy(() =>
 
 const SatelliteLogo = "/satellite.svg";
 const resumeFile = "/Resume.pdf";
+const resumeName = "Dash_Bumchin_Resume.pdf";
 
+const links = [
+  { to: "/", label: "Home" },
+  { to: "/skills", label: "Skills" },
+  { to: "/achievements", label: "Achievements" },
+  { to: "/projects", label: "Projects" },
+];
+
+// Page banner (background image and big title) for each inner page.
+const pageBanners = {
+  "/skills": { title: "Skills", background: skillsBackground },
+  "/achievements": { title: "Achievements", background: achievementsBackground },
+  "/projects": { title: "Projects", background: projectsBackground },
+};
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
   const navRef = useRef(null);
-
-  const links = useMemo(
-    () => [
-      { to: "/", label: "Home" },
-      { to: "/skills", label: "Skills" },
-      { to: "/achievements", label: "Achievements" },
-      { to: "/projects", label: "Projects" },
-    ],
-    []
-  );
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -53,26 +57,8 @@ const Navbar = () => {
 
   const isActive = (path) => location.pathname === path;
 
-  const navBackgroundMap = useMemo(
-    () => ({
-      "/skills": skillsBackground,
-      "/achievements": achievementsBackground,
-      "/projects": projectsBackground,
-    }),
-    []
-  );
-
-  const navTitleMap = useMemo(
-    () => ({
-      "/skills": "Skills",
-      "/achievements": "Achievements",
-      "/projects": "Projects",
-    }),
-    []
-  );
-
-  const navBackground = navBackgroundMap[location.pathname];
-  const navTitle = navTitleMap[location.pathname];
+  const navBackground = pageBanners[location.pathname]?.background;
+  const navTitle = pageBanners[location.pathname]?.title;
   const showFrameworks = location.pathname === "/skills";
 
   return (
@@ -100,13 +86,24 @@ const Navbar = () => {
             <div className="flex items-center gap-3">
               <Link
                 to="/"
-                className="inline-flex items-center"
+                className="group inline-flex items-center"
                 aria-label="Go to home"
               >
-                <img
-                  src={SatelliteLogo}
-                  alt="Satellite"
-                  className="h-12 w-12 object-contain invert"
+                {/* The SVG is used as a mask so the logo takes the text
+                    colour: white, and cyan on hover like the nav links. */}
+                <span
+                  aria-hidden="true"
+                  className="block h-12 w-12 bg-white transition-colors group-hover:bg-cyan-300 group-focus-visible:bg-cyan-300"
+                  style={{
+                    maskImage: `url(${SatelliteLogo})`,
+                    WebkitMaskImage: `url(${SatelliteLogo})`,
+                    maskSize: "contain",
+                    WebkitMaskSize: "contain",
+                    maskRepeat: "no-repeat",
+                    WebkitMaskRepeat: "no-repeat",
+                    maskPosition: "center",
+                    WebkitMaskPosition: "center",
+                  }}
                 />
               </Link>
               {/* Hamburger Menu */}
@@ -155,7 +152,7 @@ const Navbar = () => {
             <div className="hidden md:flex items-center">
               <motion.a
                 href={resumeFile}
-                download
+                download={resumeName}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.98 }}
                 className="
@@ -244,7 +241,7 @@ const Navbar = () => {
                 >
                   <motion.a
                     href={resumeFile}
-                    download="Dash_Bumchin_Resume.pdf"
+                    download={resumeName}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.98 }}
                     className="

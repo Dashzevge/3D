@@ -1,11 +1,8 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
-import { SKILLS } from "../constants";
+import { SKILL_BY_NAME } from "../constants";
 
-const skillIconMap = new Map(
-  SKILLS.map((skill) => [skill.label.toLowerCase(), skill])
-);
 const ProjectDetails = ({
   title,
   subDescription,
@@ -79,7 +76,7 @@ const ProjectDetails = ({
           <div className="flex items-center justify-between mt-4">
             <div className="flex flex-wrap items-center gap-3">
               {skills.map((skillName) => {
-                const skill = skillIconMap.get(skillName.toLowerCase());
+                const skill = SKILL_BY_NAME.get(skillName.toLowerCase());
                 if (!skill) {
                   return (
                     <span
@@ -111,7 +108,7 @@ const ProjectDetails = ({
               className="inline-flex items-center gap-1 font-medium cursor-pointer hover-animation"
             >
               View Project{" "}
-              <img src="assets/arrow-up.svg" className="size-4" />
+              <img src="/assets/arrow-up.svg" className="size-4" alt="" />
             </a>
           </div>
         </div>

@@ -12,6 +12,11 @@ import project4 from "../assets/projects/project-4.webp";
 import project4_1 from "../assets/projects/project-4.1.webp";
 import project4_2 from "../assets/projects/project-4.2.webp";
 import project4_3 from "../assets/projects/project-4.3.webp";
+import project5 from "../assets/projects/project-5.webp";
+import project5_1 from "../assets/projects/project-5.1.webp";
+import project5_2 from "../assets/projects/project-5.2.webp";
+import project5_3 from "../assets/projects/project-5.3.webp";
+import project5_4 from "../assets/projects/project-5.4.webp";
 import mofLogo from "../assets/companies/mof_logo.webp";
 import ibiLogo from "../assets/companies/ibi_logo.webp";
 import mongolsatLogo from "../assets/companies/mongolsat_logo.webp";
@@ -19,6 +24,7 @@ import unityLogo from "../assets/companies/unity_logo.webp";
 
 import {
   RiReactjsLine,
+  RiNextjsFill,
   RiAngularjsLine,
   RiHtml5Fill,
   RiCss3Fill,
@@ -27,6 +33,11 @@ import {
 
 import {
   SiApachekafka,
+  SiStripe,
+  SiTwilio,
+  SiClaude,
+  SiElevenlabs,
+  SiExpress,
   SiAxios,
   SiBitbucket,
   SiCucumber,
@@ -59,12 +70,10 @@ import {
 } from "react-icons/si";
 
 import { DiVisualstudio } from "react-icons/di";
-import { TbBrandVisualStudio } from "react-icons/tb";
+import { TbBrandAzure, TbBrandVisualStudio } from "react-icons/tb";
+import { MdGroups } from "react-icons/md";
 import { FaNodeJs, FaJava, FaAws, FaDatabase, FaWindows } from "react-icons/fa";
 
-export const HERO_CONTENT = `I’m a Senior Full Stack Software Engineer with 8+ years of experience building scalable, cloud-native, high-availability web applications. I specialize in modern frontend development with Angular and React, and backend systems using Java/Spring Boot, Node.js, and SQL/NoSQL databases.
-
-I enjoy owning solutions end-to-end—turning business goals into clean architectures, secure APIs, and polished user experiences. I thrive in fast-moving teams, especially in FinTech and Entertainment, where performance, security, and UX matter most.`;
 
 export const GROUP_NAMES = [
   "All",
@@ -73,6 +82,7 @@ export const GROUP_NAMES = [
   "Database",
   "DevOps",
   "Cloud & Tools",
+  "AI Tools",
   "IDEs",
 ];
 
@@ -201,6 +211,15 @@ export const SKILLS = [
     group: "Frontend",
   },
   {
+    Icon: RiNextjsFill,
+    color: "text-white",
+    label: "Next.js",
+    years: 1,
+    description:
+      "Built and deployed the Unity Global Care company website with Next.js and Tailwind CSS on AWS Amplify, with CI/CD.",
+    group: "Frontend",
+  },
+  {
     Icon: RiAngularjsLine,
     color: "text-red-500",
     label: "Angular",
@@ -245,6 +264,15 @@ export const SKILLS = [
     years: 7,
     description:
       "Built REST services and internal tools with Express.js; delivered production systems using Node.js with MySQL/MongoDB.",
+    group: "Backend",
+  },
+  {
+    Icon: SiExpress,
+    color: "text-neutral-300",
+    label: "Express.js",
+    years: 7,
+    description:
+      "Built REST APIs and webhook services with Express.js, most recently splitting a Node.js/Express monolith into separate services at Unity Global Care.",
     group: "Backend",
   },
 
@@ -297,7 +325,7 @@ export const SKILLS = [
     group: "Cloud & Tools",
   },
   {
-    Icon: FaAws,
+    Icon: TbBrandAzure,
     color: "text-blue-500",
     label: "Microsoft Azure",
     years: 2,
@@ -420,6 +448,26 @@ export const SKILLS = [
     group: "Cloud & Tools",
   },
 
+  // AI tools
+  {
+    Icon: SiElevenlabs,
+    color: "text-neutral-200",
+    label: "ElevenLabs",
+    years: 1,
+    description:
+      "Built AI voice agents with ElevenLabs Conversational AI and Twilio for inbound and outbound calls and AI hiring interviews.",
+    group: "AI Tools",
+  },
+  {
+    Icon: SiClaude,
+    color: "text-orange-400",
+    label: "Claude Code",
+    years: 1,
+    description:
+      "Use Claude Code as an AI pair programmer for building features, debugging, refactoring and code review.",
+    group: "AI Tools",
+  },
+
   // IDEs & Editors
   {
     Icon: DiVisualstudio,
@@ -458,6 +506,26 @@ export const SKILLS = [
     group: "IDEs",
   },
 
+  // Third-party APIs
+  {
+    Icon: SiTwilio,
+    color: "text-red-500",
+    label: "Twilio",
+    years: 1,
+    description:
+      "Connected AI voice agents to Twilio for inbound and outbound calls, with HMAC-signed webhooks and a swappable provider adapter.",
+    group: "Cloud & Tools",
+  },
+  {
+    Icon: SiStripe,
+    color: "text-indigo-400",
+    label: "Stripe",
+    years: 1,
+    description:
+      "Built and maintained Stripe billing for several products: checkout, subscriptions and signed webhooks, with payment logic in one core service.",
+    group: "Cloud & Tools",
+  },
+
   // Project Management & SDLC
   {
     Icon: SiJira,
@@ -478,7 +546,7 @@ export const SKILLS = [
     group: "Cloud & Tools",
   },
   {
-    Icon: FaAws,
+    Icon: MdGroups,
     color: "text-green-500",
     label: "Agile (Scrum)",
     years: 8,
@@ -487,7 +555,7 @@ export const SKILLS = [
     group: "Cloud & Tools",
   },
 
-  // API style (optional to display if you render it)
+  // API style
   {
     Icon: SiGraphql,
     color: "text-pink-500",
@@ -498,6 +566,9 @@ export const SKILLS = [
     group: "Backend",
   },
 ];
+
+// Skill lookup by lower-case name, for linking project tags to skills.
+export const SKILL_BY_NAME = new Map(SKILLS.map((skill) => [skill.label.toLowerCase(), skill]));
 
 export const ACHIEVEMENTS = [
   {
@@ -566,6 +637,18 @@ export const ACHIEVEMENTS = [
 ];
 
 export const PROJECTS = [
+  {
+    id: 5,
+    title: "ALBERTai Home Care Intelligence Platform",
+    description:
+      "AI platform for home care agencies: a daily client risk score, AI caregiver interviews and a 24/7 AI call assistant.",
+    image: project5,
+    relatedImages: [project5, project5_1, project5_2, project5_3, project5_4],
+    subDescription:
+      "Building ALBERTai at Unity Global Care: moving a Node.js/Express monolith to services, with AI voice agents (ElevenLabs, Twilio) that answer inquiries around the clock and interview caregivers, Stripe billing, and integrations with home-care platforms such as WellSky and PacSana, on AWS and MongoDB Atlas.",
+    skills: ["Node.js", "Express.js", "MongoDB", "AWS", "Twilio", "ElevenLabs", "Stripe", "Next.js"],
+    href: "https://www.goalbertai.com",
+  },
   {
     id: 1,
     title: "MongolSat Content & Streaming Platform",
